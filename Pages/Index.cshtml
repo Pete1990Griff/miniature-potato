@@ -1,0 +1,113 @@
+@page
+@using CardGame.Pages
+@model CardGame.Pages.IndexModel
+@{
+    ViewData["Title"] = "Card Game";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to Card Game</h1>
+    <p>A simple card game built with ASP.NET Core Razor Pages</p>
+</div>
+
+<div class="game-container">
+    <div class="game-status">
+        <h3>@Model.GameState.GameStatus</h3>
+        <p>Player Score: @Model.GameState.PlayerScore | Dealer Score: @Model.GameState.DealerScore</p>
+        <p>Cards Left in Deck: @Model.GameState.Deck.Count</p>
+    </div>
+
+    <div class="game-actions">
+        @if (Model.GameState.GameOver)
+        {
+            <form method="post" asp-page-handler="NewGame">
+                <button type="submit" class="btn btn-primary">New Game</button>
+            </form>
+        }
+        else
+        {
+            <div class="action-buttons">
+                <form method="post" asp-page-handler="DrawCard" style="display: inline;">
+                    <button type="submit" class="btn btn-success" @(Model.GameState.Deck.IsEmpty ? "disabled" : "")>Draw Card</button>
+                </form>
+                <form method="post" asp-page-handler="DealerTurn" style="display: inline;">
+                    <button type="submit" class="btn btn-warning">Dealer Turn</button>
+                </form>
+                <form method="post" asp-page-handler="NewGame" style="display: inline;">
+                    <button type="submit" class="btn btn-secondary">Reset Game</button>
+                </form>
+            </div>
+        }
+    </div>
+
+    <div class="hands">
+        <div class="player-hand">
+            <h4>Your Hand (@Model.GameState.PlayerHand.Count cards)</h4>
+            <div class="cards">
+                @for (int i = 0; i < Model.GameState.PlayerHand.Count; i++)
+                {
+                    var card = Model.GameState.PlayerHand[i];
+                    <div class="card @card.Suit.ToString().ToLower()">
+                        <div class="card-content">
+                            <div class="rank">@card.Rank</div>
+                            <div class="suit">@GetSuitSymbol(card.Suit)</div>
+                        </div>
+                        @if (!Model.GameState.GameOver)
+                        {
+                            <form method="post" asp-page-handler="PlayCard" asp-route-cardIndex="@i" style="display: inline;">
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Play</button>
+                            </form>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="dealer-hand">
+            <h4>Dealer Hand (@Model.GameState.DealerHand.Count cards)</h4>
+            <div class="cards">
+                @foreach (var card in Model.GameState.DealerHand)
+                {
+                    <div class="card @card.Suit.ToString().ToLower()">
+                        <div class="card-content">
+                            <div class="rank">@card.Rank</div>
+                            <div class="suit">@GetSuitSymbol(card.Suit)</div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    @if (Model.GameState.PlayedCards.Any())
+    {
+        <div class="played-cards">
+            <h4>Played Cards (@Model.GameState.PlayedCards.Count)</h4>
+            <div class="cards">
+                @foreach (var card in Model.GameState.PlayedCards.TakeLast(10))
+                {
+                    <div class="card @card.Suit.ToString().ToLower() played">
+                        <div class="card-content">
+                            <div class="rank">@card.Rank</div>
+                            <div class="suit">@GetSuitSymbol(card.Suit)</div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@functions {
+    private string GetSuitSymbol(CardGame.Models.Suit suit)
+    {
+        return suit switch
+        {
+            CardGame.Models.Suit.Hearts => "♥",
+            CardGame.Models.Suit.Diamonds => "♦",
+            CardGame.Models.Suit.Clubs => "♣",
+            CardGame.Models.Suit.Spades => "♠",
+            _ => ""
+        };
+    }
+}

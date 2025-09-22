@@ -1,0 +1,29 @@
+{
+  "Files": [
+    {
+      "Id": "/home/peter/git/miniature-potato/wwwroot/css/site.css",
+      "PackagePath": "staticwebassets/css/site.css"
+    },
+    {
+      "Id": "/home/peter/git/miniature-potato/wwwroot/js/site.js",
+      "PackagePath": "staticwebassets/js/site.js"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.CardGame.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.build.CardGame.props",
+      "PackagePath": "build\\CardGame.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.CardGame.props",
+      "PackagePath": "buildMultiTargeting\\CardGame.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.CardGame.props",
+      "PackagePath": "buildTransitive\\CardGame.props"
+    }
+  ],
+  "ElementsToRemove": []
+}
