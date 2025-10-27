@@ -20,20 +20,17 @@
     <div class="game-actions">
         @if (Model.GameState.GameOver)
         {
-            <form method="post" asp-page-handler="NewGame">
+            <form method="post" action="/?handler=NewGame">
                 <button type="submit" class="btn btn-primary">New Game</button>
             </form>
         }
         else
         {
             <div class="action-buttons">
-                <form method="post" asp-page-handler="DrawCard" style="display: inline;">
+                <form method="post" action="/?handler=DrawCard" style="display: inline;">
                     <button type="submit" class="btn btn-success" @(Model.GameState.Deck.IsEmpty ? "disabled" : "")>Draw Card</button>
                 </form>
-                <form method="post" asp-page-handler="DealerTurn" style="display: inline;">
-                    <button type="submit" class="btn btn-warning">Dealer Turn</button>
-                </form>
-                <form method="post" asp-page-handler="NewGame" style="display: inline;">
+                <form method="post" action="/?handler=NewGame" style="display: inline;">
                     <button type="submit" class="btn btn-secondary">Reset Game</button>
                 </form>
             </div>
@@ -54,7 +51,7 @@
                         </div>
                         @if (!Model.GameState.GameOver)
                         {
-                            <form method="post" asp-page-handler="PlayCard" asp-route-cardIndex="@i" style="display: inline;">
+                            <form method="post" action="/?handler=PlayCard&cardIndex=@i" style="display: inline;">
                                 <button type="submit" class="btn btn-sm btn-outline-primary">Play</button>
                             </form>
                         }

@@ -1,3 +1,9 @@
+/home/peter/git/miniature-potato/bin/Debug/net8.0/CardGame.staticwebassets.runtime.json
+/home/peter/git/miniature-potato/bin/Debug/net8.0/CardGame
+/home/peter/git/miniature-potato/bin/Debug/net8.0/CardGame.deps.json
+/home/peter/git/miniature-potato/bin/Debug/net8.0/CardGame.runtimeconfig.json
+/home/peter/git/miniature-potato/bin/Debug/net8.0/CardGame.dll
+/home/peter/git/miniature-potato/bin/Debug/net8.0/CardGame.pdb
 /home/peter/git/miniature-potato/obj/Debug/net8.0/CardGame.GeneratedMSBuildEditorConfig.editorconfig
 /home/peter/git/miniature-potato/obj/Debug/net8.0/CardGame.AssemblyInfoInputs.cache
 /home/peter/git/miniature-potato/obj/Debug/net8.0/CardGame.AssemblyInfo.cs
@@ -5,12 +11,7 @@
 /home/peter/git/miniature-potato/obj/Debug/net8.0/CardGame.MvcApplicationPartsAssemblyInfo.cache
 /home/peter/git/miniature-potato/obj/Debug/net8.0/CardGame.RazorAssemblyInfo.cache
 /home/peter/git/miniature-potato/obj/Debug/net8.0/CardGame.RazorAssemblyInfo.cs
-/home/peter/git/miniature-potato/bin/Debug/net8.0/CardGame.staticwebassets.runtime.json
-/home/peter/git/miniature-potato/bin/Debug/net8.0/CardGame
-/home/peter/git/miniature-potato/bin/Debug/net8.0/CardGame.deps.json
-/home/peter/git/miniature-potato/bin/Debug/net8.0/CardGame.runtimeconfig.json
-/home/peter/git/miniature-potato/bin/Debug/net8.0/CardGame.dll
-/home/peter/git/miniature-potato/bin/Debug/net8.0/CardGame.pdb
+/home/peter/git/miniature-potato/obj/Debug/net8.0/CardGame.sourcelink.json
 /home/peter/git/miniature-potato/obj/Debug/net8.0/staticwebassets.build.json
 /home/peter/git/miniature-potato/obj/Debug/net8.0/staticwebassets.development.json
 /home/peter/git/miniature-potato/obj/Debug/net8.0/staticwebassets/msbuild.CardGame.Microsoft.AspNetCore.StaticWebAssets.props

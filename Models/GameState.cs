@@ -41,7 +41,7 @@ public class GameState
 
     public void PlayerDrawCard()
     {
-        if (!GameOver && Deck.Count > 0)
+        if (!GameOver && Deck.Count > 0 && PlayerHand.Count < 5)
         {
             var card = Deck.DrawCard();
             if (card != null)
@@ -50,36 +50,84 @@ public class GameState
                 GameStatus = "Player drew a card";
             }
         }
+        else
+        {
+            GameStatus = $"Turn {TurnCount}: Cannot draw more cards";
+        }
+        TurnCount++;
+        DealerTurn();
     }
 
     public void PlayCard(int cardIndex)
     {
-        if (!GameOver && cardIndex >= 0 && cardIndex < PlayerHand.Count)
+        if (!GameOver && PlayerHand.Count > 0)
         {
             var card = PlayerHand[cardIndex];
             PlayerHand.RemoveAt(cardIndex);
             PlayedCards.Add(card);
             PlayerScore += (int)card.Rank;
-            GameStatus = $"Played {card.DisplayName}";
+            GameStatus = $"Turn {TurnCount}: Played {card.DisplayName}";
+            Thread.Sleep(1000);
+        }
+        else
+        {
+            GameStatus = $"Turn {TurnCount}: Cannot play card";
+        }
+            TurnCount++;
+            DealerTurn();
+    }
+
+    private enum DealerChoice
+    {
+        PLAY,
+        DRAW
+    }
+
+    private void DealerTurn()
+    {
+        TurnCount++;
+        if (!GameOver)
+        {
+            DealerChoice? choice;
+            if (DealerHand.Count == 5 || Deck.Count == 0)
+            {
+                choice = DealerChoice.PLAY;
+            }
+            else if (DealerHand.Count == 0)
+            {
+                choice = DealerChoice.DRAW;
+            }
+            else
+            {
+                choice = Random.Shared.Next(2) == 0 ? DealerChoice.PLAY : DealerChoice.DRAW;
+            }
+
+            switch (choice)
+            {
+                case DealerChoice.PLAY:
+                    // Simple AI - play highest card
+                    var highestCard = DealerHand.OrderByDescending(c => (int)c.Rank).First();
+                    DealerHand.Remove(highestCard);
+                    PlayedCards.Add(highestCard);
+                    DealerScore += (int)highestCard.Rank;
+                    GameStatus += $" || Turn {TurnCount}: Dealer played {highestCard.DisplayName}";
+                    break;
+                case DealerChoice.DRAW:
+                    DealerHand.Add(Deck.DrawCard()!);
+                    GameStatus += $" || Turn {TurnCount}: Dealer drew a card";
+                    break;
+            }
+
         }
     }
 
-    public void DealerTurn()
-    {
-        if (!GameOver && DealerHand.Count > 0)
-        {
-            // Simple AI - play highest card
-            var highestCard = DealerHand.OrderByDescending(c => (int)c.Rank).First();
-            DealerHand.Remove(highestCard);
-            PlayedCards.Add(highestCard);
-            DealerScore += (int)highestCard.Rank;
-            GameStatus = $"Dealer played {highestCard.DisplayName}";
-        }
-    }
+    public static int TurnCount { get { lock (_lock) { return _turnCount; } } set { _turnCount = value; } }
+    private static int _turnCount = 0;
+    private static readonly object _lock = new object();
 
     public void CheckWinCondition()
     {
-        if (PlayerHand.Count == 0 || DealerHand.Count == 0)
+        if (TurnCount >= 20)
         {
             GameOver = true;
             if (PlayerScore > DealerScore)

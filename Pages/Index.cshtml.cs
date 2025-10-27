@@ -32,6 +32,7 @@ public class IndexModel : PageModel
 
     public IActionResult OnPostNewGame()
     {
+        Console.WriteLine("OnPostNewGame called!");
         GameState = new GameState();
         GameState.StartNewGame();
         SaveGameState();
@@ -40,6 +41,7 @@ public class IndexModel : PageModel
 
     public IActionResult OnPostDrawCard()
     {
+        Console.WriteLine("OnPostDrawCard called!");
         LoadGameState();
         GameState.PlayerDrawCard();
         SaveGameState();
@@ -48,6 +50,7 @@ public class IndexModel : PageModel
 
     public IActionResult OnPostPlayCard(int cardIndex)
     {
+        Console.WriteLine($"OnPostPlayCard called with cardIndex: {cardIndex}");
         LoadGameState();
         GameState.PlayCard(cardIndex);
         GameState.CheckWinCondition();
@@ -55,14 +58,6 @@ public class IndexModel : PageModel
         return RedirectToPage();
     }
 
-    public IActionResult OnPostDealerTurn()
-    {
-        LoadGameState();
-        GameState.DealerTurn();
-        GameState.CheckWinCondition();
-        SaveGameState();
-        return RedirectToPage();
-    }
 
     private void LoadGameState()
     {
